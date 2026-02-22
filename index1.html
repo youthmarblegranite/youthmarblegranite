@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youth Marble & Granite | Ghaziabad</title>
+
+<style>
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background: url('https://images.unsplash.com/photo-1615874694520-474822394e73') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+}
+
+/* Dark overlay for readability */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    z-index: -1;
+}
+
+header {
+    background: rgba(0,0,0,0.8);
+    padding: 15px 0;
+    text-align: center;
+}
+
+nav {
+    background: rgba(0,0,0,0.7);
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero {
+    background: url('https://images.unsplash.com/photo-1600585152915-d208bec867a1') no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.hero h1, .hero p, .hero a {
+    position: relative;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.btn {
+    background: #2e8b57;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 15px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+section {
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.products {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    width: 300px;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ===== MODAL GALLERY ===== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    text-align: center;
+    padding-top: 60px;
+}
+
+.modal img {
+    width: 60%;
+    max-width: 700px;
+    border-radius: 10px;
+}
+
+.modal-content {
+    margin-top: 20px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    font-size: 40px;
+    cursor: pointer;
+    color: white;
+}
+
+footer {
+    background: rgba(0,0,0,0.8);
+    text-align: center;
+    padding: 15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Youth Marble & Granite</h2>
+    <p>Premium Marble & Granite | Starting from ₹50/sq.ft</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="hero" id="home">
+    <h1>Premium Granite & Marble Collection</h1>
+    <p>High Quality | Affordable Price | Trusted Service</p>
+    <a href="https://wa.me/91XXXXXXXXXX" class="btn">WhatsApp Now</a>
+</div>
+
+<section id="products">
+    <h2>Our Products</h2>
+    <div class="products">
+
+        <div class="card">
+            <img src="C:\Users\Shubham\Downloads\New folder\Screenshot 2026-02-22 115419.png"
+                 alt="Marble"
+                 onclick="openGallery(this.src,'Marble','Premium quality marble available in multiple finishes and sizes.')">
+            <h3>Marble</h3>
+            <p>Marble.</p>
+            <p><strong>Starting from ₹35/sq.ft</strong></p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e"
+                 onclick="openGallery(this.src,'Premium Granite','Durable granite suitable for flooring and countertops.')">
+            <h3>Premium Granite</h3>
+            <p>Starting from ₹50/sq.ft</p>
+        </div>
+
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1599423300746-b62533397364"
+                 onclick="openGallery(this.src,'Kitchen Top','Premium granite kitchen tops with polished finish.')">
+            <h3>Kitchen Top</h3>
+            <p>Starting From ₹115/sq.ft</p>
+        </div>
+
+        <div class="card">
+            <img src="C:\Users\Shubham\Downloads\New folder\Tile Adhesive.png"
+                 onclick="openGallery(this.src,'Tile Adhesive','Strong bonding tile adhesive suitable for all tile types.')">
+            <h3>Tile Adhesive</h3>
+            <p>Starting From ₹250/20KG </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ===== MODAL ===== -->
+
+<div id="galleryModal" class="modal">
+    <span class="close" onclick="closeGallery()">&times;</span>
+    <img id="modalImage">
+    <div class="modal-content">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDescription"></p>
+    </div>
+</div>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        Youth Marble & Granite is a trusted supplier near Wave City Gate, Ghaziabad.
+        We provide premium quality marble, granite, and tiles at affordable prices.
+        Customer satisfaction and quality service are our priorities.
+    </p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p><strong>Location:</strong> Near Wave City Gate, Ghaziabad</p>
+    <p><strong>Phone:</strong> +91 XXXXX XXXXX</p>
+</section>
+
+<footer>
+    <p>© 2026 Youth Marble & Granite | All Rights Reserved</p>
+</footer>
+
+<script>
+function openGallery(src, title, description) {
+    document.getElementById("galleryModal").style.display = "block";
+    document.getElementById("modalImage").src = src;
+    document.getElementById("modalTitle").innerText = title;
+    document.getElementById("modalDescription").innerText = description;
+}
+
+function closeGallery() {
+    document.getElementById("galleryModal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
